@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EduGuard | School workspace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182947;background:#f3f6fb;font:15px/1.55 system-ui;--accent:#4056be}header{background:white;border-bottom:1px solid #dee5f1}main,.top{max-width:1190px;margin:auto;padding:22px 4%}.row,.top,nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row,.top{justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:750;letter-spacing:-.6px}.brand small{display:block;font-weight:500;letter-spacing:0}.logo{background:var(--accent);border-radius:15px;padding:10px;color:white;display:flex}button,input,select,textarea{font:inherit;border:1px solid #d6dfec;border-radius:10px;background:white;color:inherit;padding:10px 14px;max-width:100%}button,select{cursor:pointer;font-size:14px;font-weight:600}button:hover{box-shadow:0 0 0 2px #93b2f8}nav{margin:18px 0;gap:5px}nav button{background:transparent;border-color:transparent;color:#53617d}.active,.primary{background:var(--accent);color:white}small,label,footer{color:#55647e;font-size:13px}label{display:grid;gap:5px;margin-bottom:12px}input,textarea{color:#152440;width:100%}h1,h2,h3,p{margin:0 0 8px}h1{font-size:clamp(25px,4vw,36px);line-height:1.18;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.4px}h3{font-size:16px}p{color:#54617b}.hero{background:linear-gradient(105deg,#172e58,#284885);color:white;position:relative;overflow:hidden;padding:30px;border-radius:22px;margin:16px 0}.hero>div{position:relative;max-width:68%}.hero svg{position:absolute;width:32%;height:100%;right:1%;bottom:0}.hero p{color:#dae7ff}.hero button{color:#173970}.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.6px;color:#91e6d4;margin-bottom:10px}.grid,.metrics{display:grid;gap:16px;margin:16px 0;grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}article{background:white;border:1px solid #e1e7f1;border-radius:17px;padding:21px;overflow-wrap:anywhere;min-width:0;box-shadow:0 4px 13px #16285404}.metrics article{border-top:4px solid var(--accent)}.metrics article:nth-child(2){border-color:#10a78d}.metrics article:nth-child(3){border-color:#f2ad50}.metrics article:nth-child(4){border-color:#9067dd}strong{display:block;font-size:26px;letter-spacing:-1px}.line{border-top:1px solid #e9edf5;padding:14px 0}.line:last-child{padding-bottom:0}em{display:inline-block;font:600 12px system-ui;padding:5px 10px;border-radius:10px;background:#e0f6ee;color:#096755}.warn{background:#fff0d8;color:#894b00}.bar{height:8px;border-radius:9px;background:#edf1f7;margin:9px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}summary{cursor:pointer;font-weight:650}details p,form,.actions{margin-top:12px}footer{margin-top:26px}#msg{color:#116858;font-weight:600}button:disabled{opacity:.6} @media(max-width:700px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;gap:9px}article,.hero{padding:16px}.hero svg{display:none}.hero>div{max-width:none}nav button{padding:8px}.top{padding-block:12px}nav{gap:1px}strong{font-size:22px}}@media print{header,nav,button,footer,form,details,.hero,#controls{display:none}article{break-inside:avoid}body{background:white}}
+</style>
+<header><div class="top"><div class="brand"><span class="logo"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2"><path d="M3 5L16 2 29 5V16Q28 25 16 30Q4 25 3 16Z M8 10L16 13 24 10V19L16 22 8 19Z M16 13V22"/></svg></span><div id="brand"></div></div><div class="row"><em class="warn">Fictional demo</em><select aria-label="View as" id="role" onchange="role=this.value;go(0)"><option>Parent</option><option>Teacher</option><option>Student</option><option>Principal</option></select><button onclick="if(confirm('Restore all fictional records?')){db=seed();person=0;go(0)}">Reset</button></div></div></header>
+<main><div class="row" id="controls"><b>Class 8A · Thursday, 7 January 2027</b><select aria-label="Student record" id="who" onchange="person=+this.value;render()"></select></div><nav></nav><div role="status" id="msg"></div><div id="view"></div><footer id="foot"></footer></main>
+<script>
+const $=s=>document.querySelector(s),names=['Arjun Kumar','Nila Devi','Kavin Raj','Sara Ali','Meera Ravi','Dev Anand'],subjects=['Mathematics','Science','English'],key='eduguard-demo-3';
+function seed(){
+return {school:'Green Valley School',colour:'#4056be',limit:75,events:['Teacher posted the maths exam syllabus.'],students:names.map((name,i)=>({name,present:i!==2,days:[17,19,13,16,18,17][i],reason:'',closed:false,marks:[[64,83,90],[95,89,86],[58,63,76],[74,91,86],[82,72,95],[88,94,78]][i],messages:[['Teacher','Please review the fractions practice before Monday.']],meals:[true,true,false],water:3,budget:120,call:'Idle',done:[],read:[]})),
+work:[['Maths','Convert 3/4 and 2/5 to decimals.',8,25],['Science','Explain why leaves look green.',8,20],['English','Write one sentence using a simile.',11,15]].map(([title,text,d,min],j)=>({title,text,date:'2027-01-'+String(d).padStart(2,'0'),min,answers:names.map((_,i)=>({state:(i+j)%3,answer:['','Chlorophyll reflects green light.','The river shone like silver.'][j]||'0.75 and 0.4',note:''}))})),
+posts:[{type:'Exam',title:'Mathematics',date:'2027-01-12',text:'Fractions, Decimals, Linear equations'},{type:'Exam',title:'Science',date:'2027-01-15',text:'Photosynthesis, Light, Sound'},{type:'Notice',title:'Parent meeting',date:'2027-01-16',text:'Meet Ms Priya in Room 8 at 10 am.'}]}}
+let db=seed(),saved=true,person=0,role='Parent',page=0,student,T,P,S,A;
+try{db=JSON.parse(localStorage.getItem(key))||db}catch{}
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),
+btn=(label,code,primary=false)=>'<button class="'+(primary?'primary':'')+'" onclick="'+code+'">'+label+'</button>',
+card=(title,body)=>'<article><h2>'+title+'</h2>'+body+'</article>',
+line=x=>'<div class="line">'+x+'</div>',grid=x=>'<div class="grid">'+x+'</div>',
+row=(a,b)=>'<div class="row"><b>'+a+'</b>'+b+'</div>',
+tag=(t,w=false)=>'<em class="'+(w?'warn':'')+'">'+t+'</em>',
+bar=n=>'<div class="bar"><i style="width:'+Math.min(100,n)+'%"></i></div>',
+field=(l,n,v='',type='text',attr='')=>'<label>'+l+'<input required maxlength="200" name="'+n+'" type="'+type+'" value="'+esc(v)+'" '+attr+'></label>',
+form=(code,fields,label)=>'<form onsubmit="event.preventDefault();const f=Object.fromEntries(new FormData(this));'+code+'">'+fields+'<button class="primary">'+label+'</button></form>',
+rate=s=>(s.days+Number(s.present))*5,needsWork=a=>a.state===0||a.state===3,
+pending=i=>db.work.filter(w=>needsWork(w.answers[i])).sort((a,b)=>a.date.localeCompare(b.date)),
+states=['To do','Submitted','Verified','Revise'],date=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function go(i){page=i;render()}
+function recordChange(note){db.events.unshift(role+' · '+note);db.events.length=Math.min(30,db.events.length);render(note)}
+function render(note=''){
+try{localStorage.setItem(key,JSON.stringify(db))}catch{saved=false}
+student=db.students[person];T=role==='Teacher';P=role==='Parent';S=role==='Student';A=role==='Principal';
+document.body.style.setProperty('--accent',db.colour);
+$('#brand').innerHTML=esc(db.school)+'<small>EduGuard / '+role+' workspace</small>';
+$('#who').innerHTML=names.map((n,i)=>'<option value="'+i+'" '+(i===person?'selected':'')+'>'+n+'</option>').join('');
+$('#who').hidden=(A||T)&&[0,2,6].includes(page);
+const tabs=['Overview','Homework','Attendance','Exams & notices','Progress',A?'Activity':S?'Feedback':'Messages',A?'School settings':T?'Class planner':'Family'];
+$('nav').innerHTML=tabs.map((n,i)=>btn(n,'go('+i+')',i===page)).join('');
+$('#view').innerHTML=[home,work,attendance,posts,progress,messages,extra][page]();
+$('#msg').textContent=note;
+$('#foot').textContent='EduGuard · Fictional data only · '+(saved?'Saved in this browser.':'Storage unavailable. Changes are temporary.')+' Roles are previews. No real alerts, camera, device monitoring or secure accounts. Reset clears demo changes.';
+}
+const campus='<svg viewBox="0 0 320 200" aria-hidden="true"><circle cx="187" cy="116" r="94" fill="#395c99"/><circle cx="250" cy="48" r="21" fill="#ffcb79"/><path fill="#92d3c6" d="M0 200Q80 135 154 175T320 150V200Z"/><path fill="#f3dfbf" d="M55 104H268V181H55Z"/><path fill="#f38b65" d="M41 108L66 84H257L281 108Z"/><path fill="#fff5db" d="M116 180V78L160 48 204 78V180Z"/><path fill="#ffa27a" d="M103 84L160 40 217 84H205L160 53 115 84Z"/><circle cx="160" cy="96" r="16" fill="#243c69"/><path stroke="white" stroke-width="3" fill="none" d="M160 85V97L168 101"/><path fill="#264675" d="M144 181V142A16 16 0 0 1 176 142V181Z M73 122h27v36H73Z M220 122h27v36h-27Z"/><path fill="#ffce76" d="M159 44V9L192 17 162 26V44Z"/><path fill="#f3c7a1" d="M143 181H177L208 200H110Z"/></svg>';
+function home(){
+let staff=T||A,abs=db.students.filter(s=>!s.present&&!s.closed),todo=pending(person),reviews=db.work.flatMap(w=>w.answers).filter(a=>a.state===1).length,
+metrics=staff?[['Present today',db.students.filter(s=>s.present).length+'/6'],['Open absences',abs.length],['Awaiting review',reviews],['Below '+db.limit+'%',db.students.filter(s=>rate(s)<db.limit).length]]:[['Attendance',rate(student)+'%'],['Open tasks',todo.length],['Study time',todo.reduce((a,w)=>a+w.min,0)+' min'],['Unread updates',db.posts.length-student.read.length]];
+let next=staff?2:!student.present?2:todo.length?1:3;
+return '<div class="hero">'+campus+'<div><div class="eyebrow">'+role.toUpperCase()+' / CLASS 8A</div><h1>'+(staff?'Today in Class 8A':S?'Hello, '+student.name.split(' ')[0]:student.name+'’s school day')+'</h1><p>'+(staff?abs.length+' unresolved absence(s) and '+reviews+' submissions to review.':!student.present?'Absent today. Check missed lessons and follow up.':todo.length?'Next up · '+esc(todo[0].title)+' due '+date(todo[0].date):'All work handed in. Check the next exam.')+'</p>'+btn(['','Open homework','View attendance','See updates'][next]+' →','go('+next+')')+'</div></div><div class="metrics">'+metrics.map(([k,v])=>card('','<small>'+k+'</small><strong>'+v+'</strong>')).join('')+'</div>'+
+grid(card(staff?'Students to follow up':'Your study plan',staff?db.students.map((s,i)=>({s,i})).filter(({s,i})=>rate(s)<db.limit||!s.present&&!s.closed||pending(i).length>=2).map(({s,i})=>line(row(s.name,btn('Review','person='+i+';go(4)'))+rate(s)+'% attendance · '+pending(i).length+' tasks open'+(!s.present&&!s.closed?' · Absence open':''))).join('')||'No flags today.':plan())+
+card('Class bulletin',db.posts.slice(0,4).map(p=>line(row(esc(p.title),tag(p.type))+'<small>'+date(p.date)+'</small><p>'+esc(p.text)+'</p>')).join('')+btn('All updates →','go(3)')))+
+card('Try a school day','<p>Choose Teacher above to publish a task. Switch to Student to answer, then Teacher to review and Parent to check the feedback. Choose Kavin to try absence follow-up.</p>'+btn('Explore homework','go(1)'))}
+function plan(){return (pending(person).map(w=>line(row(esc(w.title),tag(w.min+' min'))+'Due '+date(w.date))).join('')||'Homework submitted.')+line('Revision · '+subjects[student.marks.indexOf(Math.min(...student.marks))]+' has the lowest recent mark. Try 15 minutes of practice.')+btn('Revision checklist','go(3)')}
+function publish(f){
+if(f.type==='Homework')db.work.unshift({...f,min:+f.min,answers:names.map(()=>({state:0,answer:'',note:''}))});
+else {db.posts.push(f);}
+recordChange(f.type+' published for all six students.')}
+function editor(type){return card(type==='Homework'?'Assign to class':'Publish an update',form('publish(f)',(type==='Homework'?'<input type="hidden" name="type" value="Homework">':'<label>Type<select name="type"><option>Exam</option><option>Notice</option></select></label>')+field('Subject or title','title')+field(type==='Homework'?'Instructions':'Syllabus topics separated by commas, or notice text','text')+field('Date','date','2027-01-13','date','min="2027-01-07"')+(type==='Homework'?field('Estimated minutes','min',20,'number','min="1" max="180"'):''),'Publish to 8A'))}
+function answer(i,f){Object.assign(db.work[i].answers[person],{answer:f.answer,state:1});recordChange(student.name+' submitted work.')}
+function review(i,f){Object.assign(db.work[i].answers[person],{note:f.note,state:+f.state});recordChange('Feedback saved for '+student.name)}
+function work(){return grid((T?editor('Homework'):'')+db.work.map((w,i)=>{
+let a=w.answers[person];
+return card(esc(w.title),row(date(w.date)+' · '+w.min+' min',tag(states[a.state],needsWork(a)))+'<p>'+esc(w.text)+'</p>'+
+(a.state?line('<b>Answer</b><p>'+esc(a.answer)+'</p>'):'')+(a.note?line('Teacher feedback · '+esc(a.note)):'')+
+(S&&needsWork(a)?form('answer('+i+',f)',field('Your response','answer',a.state?a.answer:''),'Submit answer'):'')+
+(T&&a.state===1?form('review('+i+',f)',field('Feedback','note')+'<label>Decision<select name="state"><option value="2">Verify</option><option value="3">Request revision</option></select></label>','Save review'):'')+
+(T||A?line(w.answers.filter(a=>a.state===2).length+'/6 verified · Select a student above to inspect their work.'):''))
+}).join(''))}
+function mark(i){let s=db.students[i];s.present=!s.present;s.reason='';s.closed=false;recordChange(s.name+' marked '+(s.present?'present':'absent'))}
+function attendance(){return grid((T||A?db.students:[student]).map(s=>{
+let i=db.students.indexOf(s);
+return card(s.name,row('20 school days · '+rate(s)+'%',tag(s.present?'Present':s.closed?'Absence reviewed':'Absent',!s.present))+bar(rate(s))+
+(T?btn(s.present?'Mark absent':'Correct to present','mark('+i+')'):'')+
+(!s.present?line('Missed work · '+(pending(i).map(w=>esc(w.title)).join(', ')||'No tasks pending'))+
+(s.reason?line('Parent note · '+esc(s.reason)):'')+
+(P&&!s.closed?form("student.reason=f.note;recordChange('Explanation shared with teacher')",field('Reason for absence','note',s.reason),'Share explanation'):'')+
+(T&&s.reason&&!s.closed?btn('Acknowledge note',"db.students["+i+"].closed=true;recordChange('Absence reviewed')"):''):'')+
+(T||A?line(btn('Open record','person='+i+';go(4)')):''))}).join(''))}
+function toggle(arr,k){let i=arr.indexOf(k);if(i<0)arr.push(k);else arr.splice(i,1);render()}
+function posts(){return grid((T||A?editor('Exam'):'')+db.posts.map((p,i)=>{
+let topics=p.text.split(',').filter(x=>x.trim()),seen=student.read.includes(i);
+return card(esc(p.title),row(date(p.date),tag(p.type))+'<p>'+esc(p.text)+'</p>'+
+(p.type==='Exam'&&topics.length?line('Revision · '+student.done.filter(k=>k.startsWith(i+'-')).length+'/'+topics.length)+topics.map((x,j)=>{let k=i+'-'+j,ok=student.done.includes(k);return line(row(esc(x),S?btn(ok?'✓ Revised':'Mark revised',"toggle(student.done,'"+k+"')",ok):tag(ok?'Revised':'Pending',!ok)))}).join(''):'')+
+line(P?btn(seen?'✓ Acknowledged':'Acknowledge update','toggle(student.read,'+i+')',seen):S?'Parent '+(seen?'has read':'has yet to read')+' this update':db.students.filter(s=>s.read.includes(i)).length+'/6 parents acknowledged'))}).reverse().join(''))}
+function progress(){return grid(card(student.name+' · Term report','<p>'+esc(db.school)+' · 8A · Attendance '+rate(student)+'%</p>'+subjects.map((x,i)=>line(row(x,student.marks[i]+'/100')+bar(student.marks[i]))).join('')+row('Average',Math.round(student.marks.reduce((a,b)=>a+b)/3)+'%')+btn('Print / save PDF','window.print()'))+card('Next steps',plan())+(T?card('Edit results',form("student.marks=subjects.map((_,i)=>+f[i]);recordChange('Results updated')",subjects.map((x,i)=>field(x,i,student.marks[i],'number','min="0" max="100"')).join(''),'Save marks')):''))}
+function messages(){return A?card('School activity',db.events.map(e=>line(esc(e))).join('')):S?card('Teacher feedback',db.work.map(w=>line(esc(w.title)+' · '+esc(w.answers[person].note||'No feedback yet'))).join('')):card('Parent & teacher · '+student.name,student.messages.map(([r,m])=>line(tag(r)+' '+esc(m))).join('')+form("student.messages.push([role,f.text]);render('Added to demo conversation')",field('Message','text'),'Add message'))}
+function extra(){
+if(A)return grid(card('Customise your school',form("db.school=f.school;db.colour=f.colour;db.limit=+f.limit;recordChange('School settings updated')",field('School name','school',db.school)+field('Theme','colour',db.colour,'color')+field('Attendance alert below (%)','limit',db.limit,'number','min="1" max="100"'),'Apply settings'))+card('Follow-up rules','<p>Overview flags attendance below your threshold, unreviewed absences or at least two unfinished tasks.</p>'+btn('View activity','go(5)')));
+if(T)return grid(card('Workload by due date',[...new Set(db.work.map(w=>w.date))].sort().map(d=>{let n=db.work.filter(w=>w.date===d).reduce((a,w)=>a+w.min,0);return line(row(date(d),tag(n+' min',n>60))+bar(n/60*100)+(n>60?'Over one hour. Consider spreading tasks across dates.':''))}).join(''))+card('Review queue',db.work.flatMap(w=>w.answers.map((a,i)=>a.state===1?line(row(names[i]+' · '+esc(w.title),btn('Review','person='+i+';go(1)'))):'')).join('')||'All submissions reviewed.'));
+let c=student.call;
+return grid(card('Meals & water',['Breakfast','Lunch','Dinner'].map((m,i)=>line(row(m,btn(student.meals[i]?'Logged ✓':'Log meal','student.meals['+i+']=!student.meals['+i+'];render()',student.meals[i])))).join('')+line(row(student.water+' glasses',btn('−','student.water=Math.max(0,student.water-1);render()')+btn('+','student.water++;render()'))))+
+card('Sample screen time',row('95 of '+student.budget+' minutes',tag(student.budget>=95?'Within goal':'Over goal',student.budget<95))+bar(9500/student.budget)+'Learning 55 min · Games 25 min · Videos 15 min'+(P?form("student.budget=+f.n;render('Goal updated')",field('Daily goal in minutes','n',student.budget,'number','min="1" max="1440"'),'Set goal'):''))+
+card('Video check-in simulation','<p>Try a request as Parent, then switch to Student to accept or decline. No camera or microphone is used.</p>'+tag(c)+'<div class="actions">'+(c==='Accepted'?btn('End simulation',"student.call='Ended';render()"):c==='Requested'?P?btn('Cancel',"student.call='Idle';render()"):btn('Accept',"student.call='Accepted';render()",true)+btn('Decline',"student.call='Declined';render()"):P?btn('Request check-in',"student.call='Requested';render()",true):'No pending request.')+'</div>'))}
+render()
+</script></html>
